@@ -1,11 +1,12 @@
 #!/bin/sh
-# Roda o k6 nos dois e salva resumo em results/
+# Roda o k6 nas duas versões e mostra o resumo. Resultados ficam em results/
+# Uso: TAG=nome VUS=50 DUR=30s sh bench.sh
 cd "$(dirname "$0")"; mkdir -p results
-TAG=${TAG:-1cpu}
+TAG=${TAG:-teste}
 for app in rust:8001 php:8002; do
   n=${app%%:*}; p=${app##*:}
   k6 run -q --summary-export results/$n-$TAG.json -e BASE=http://localhost:$p -e VUS=${VUS:-50} -e DUR=${DUR:-30s} crud.js > results/$n-$TAG.txt 2>&1
-  docker stats --no-stream --format '{{.Name}} cpu={{.CPUPerc}} mem={{.MemUsage}}' laravel-rust-bench-$n-1 >> results/$n-$TAG.txt
+  docker stats --no-stream --format "$n cpu={{.CPUPerc}} mem={{.MemUsage}}" "$(docker compose ps -q $n)" >> results/$n-$TAG.txt
 done
 python3 - "$TAG" <<'EOF'
 import json,sys
