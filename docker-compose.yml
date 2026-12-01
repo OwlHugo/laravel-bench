@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      retries: 30
+    cpus: 4
+
+  php:
+    build: ./php-app
+    environment:
+      WORKERS: ${PHP_WORKERS:-2}
+      APP_ENV: production
+      APP_DEBUG: "false"
+      LOG_LEVEL: error
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_DATABASE: laravel_php
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      SESSION_DRIVER: array
+      CACHE_STORE: array
+      QUEUE_CONNECTION: sync
+      OCTANE_SERVER: frankenphp
+    ports: ["8002:8000"]
+    depends_on: { db: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8000/up"]
+      interval: 2s
+      retries: 60
+    cpus: ${PHP_CPUS:-1}
+    mem_limit: ${PHP_MEM:-2g}
+
+  rust:
+    build: ./rust-app
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      DATABASE_URL: postgres://postgres:postgres@db/laravel_rust
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: "8000"
+    ports: ["8001:8000"]
+    depends_on: { db: { condition: service_healthy } }
+    cpus: ${RUST_CPUS:-1}
+    mem_limit: ${RUST_MEM:-2g}
