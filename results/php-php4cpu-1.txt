@@ -1,0 +1,35 @@
+time="2026-12-02T14:41:59-04:00" level=warning msg="The test has generated metrics with 100055 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+time="2026-12-02T14:42:08-04:00" level=warning msg="The test has generated metrics with 200378 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 58410   1935.223648/s
+    checks_succeeded...: 100.00% 58410 out of 58410
+    checks_failed......: 0.00%   0 out of 58410
+
+    ✓ criado
+    ✓ lido
+    ✓ editado
+    ✓ lista
+    ✓ apagado
+
+    HTTP
+    http_req_duration..............: avg=25.7ms  p(95)=39.35ms  p(99)=61.82ms  max=354.25ms
+      { expected_response:true }...: avg=25.7ms  p(95)=39.35ms  p(99)=61.82ms  max=354.25ms
+    http_req_failed................: 0.00%  0 out of 58410
+    http_reqs......................: 58410  1935.223648/s
+
+    EXECUTION
+    iteration_duration.............: avg=128.9ms p(95)=181.44ms p(99)=285.93ms max=467.19ms
+    iterations.....................: 11682  387.04473/s
+    vus............................: 50     min=50         max=50
+    vus_max........................: 50     min=50         max=50
+
+    NETWORK
+    data_received..................: 52 MB  1.7 MB/s
+    data_sent......................: 9.8 MB 323 kB/s
+
+
+
+php cpu=0.86% mem=108MiB / 7.816GiB

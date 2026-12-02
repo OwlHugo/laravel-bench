@@ -1,0 +1,33 @@
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 17130   567.086874/s
+    checks_succeeded...: 100.00% 17130 out of 17130
+    checks_failed......: 0.00%   0 out of 17130
+
+    ✓ criado
+    ✓ lido
+    ✓ editado
+    ✓ lista
+    ✓ apagado
+
+    HTTP
+    http_req_duration..............: avg=87.77ms  p(95)=142.4ms  p(99)=299.71ms max=513.78ms
+      { expected_response:true }...: avg=87.77ms  p(95)=142.4ms  p(99)=299.71ms max=513.78ms
+    http_req_failed................: 0.00%  0 out of 17130
+    http_reqs......................: 17130  567.086874/s
+
+    EXECUTION
+    iteration_duration.............: avg=439.39ms p(95)=704.59ms p(99)=849.22ms max=950.49ms
+    iterations.....................: 3426   113.417375/s
+    vus............................: 50     min=50         max=50
+    vus_max........................: 50     min=50         max=50
+
+    NETWORK
+    data_received..................: 15 MB  501 kB/s
+    data_sent......................: 2.8 MB 94 kB/s
+
+
+
+php cpu=3.24% mem=90.99MiB / 2GiB

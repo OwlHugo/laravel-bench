@@ -1,0 +1,36 @@
+time="2026-12-02T14:39:31-04:00" level=warning msg="The test has generated metrics with 100793 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+time="2026-12-02T14:39:37-04:00" level=warning msg="The test has generated metrics with 200144 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+time="2026-12-02T14:39:48-04:00" level=warning msg="The test has generated metrics with 400565 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 106900  3557.569241/s
+    checks_succeeded...: 100.00% 106900 out of 106900
+    checks_failed......: 0.00%   0 out of 106900
+
+    ✓ criado
+    ✓ lido
+    ✓ editado
+    ✓ lista
+    ✓ apagado
+
+    HTTP
+    http_req_duration..............: avg=13.97ms p(95)=38.92ms  p(99)=72.19ms  max=397.09ms
+      { expected_response:true }...: avg=13.97ms p(95)=38.92ms  p(99)=72.19ms  max=397.09ms
+    http_req_failed................: 0.00%  0 out of 106900
+    http_reqs......................: 106900 3557.569241/s
+
+    EXECUTION
+    iteration_duration.............: avg=70.22ms p(95)=137.08ms p(99)=238.58ms max=468.81ms
+    iterations.....................: 21380  711.513848/s
+    vus............................: 50     min=50          max=50
+    vus_max........................: 50     min=50          max=50
+
+    NETWORK
+    data_received..................: 95 MB  3.2 MB/s
+    data_sent......................: 18 MB  594 kB/s
+
+
+
+go cpu=0.03% mem=14.69MiB / 2GiB

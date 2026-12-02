@@ -49,3 +49,24 @@ services:
     depends_on: { db: { condition: service_healthy } }
     cpus: ${RUST_CPUS:-1}
     mem_limit: ${RUST_MEM:-2g}
+
+  go:
+    build: ./go-app
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      LOG_LEVEL: error
+      DATABASE_URL: postgres://postgres:postgres@db/laravel_go
+      SESSION_DRIVER: memory
+      CACHE_STORE: memory
+      QUEUE_CONNECTION: sync
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: "8000"
+    ports: ["8003:8000"]
+    depends_on: { db: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8000/up"]
+      interval: 2s
+      retries: 60
+    cpus: ${GO_CPUS:-1}
+    mem_limit: ${GO_MEM:-2g}
